@@ -41,7 +41,7 @@ interface NetworkState {
   threatIntel: ThreatIntelData;
   simulationActive: boolean;
   simulationStep: number;
-  
+
   // Actions
   addNode: (node: NetworkNode) => void;
   updateNode: (id: string, updates: Partial<NetworkNode>) => void;
@@ -54,47 +54,92 @@ interface NetworkState {
   resetNetwork: () => void;
 }
 
-// Initial real servers in the network
+// Initial nodes: SYMMETRIC layout matching reference image
 const initialNodes: NetworkNode[] = [
-  { 
-    id: 'prod-db', 
-    name: 'PROD-DB', 
-    type: 'real', 
+  // ===== HONEYPOTS - Triangle Formation (corners) =====
+  {
+    id: 'honeypot-1',
+    name: 'Honeypot 1',
+    type: 'decoy',
     status: 'normal',
-    x: -200,
-    y: -100
+    x: -200,  // TOP-LEFT
+    y: -120
   },
-  { 
-    id: 'auth-server', 
-    name: 'AUTH-SERVER', 
-    type: 'real', 
+  {
+    id: 'honeypot-2',
+    name: 'Honeypot 2',
+    type: 'decoy',
+    status: 'normal',
+    x: 200,   // TOP-RIGHT
+    y: -120
+  },
+  {
+    id: 'honeypot-3',
+    name: 'Honeypot 3',
+    type: 'decoy',
+    status: 'normal',
+    x: 0,     // BOTTOM-CENTER
+    y: 200
+  },
+  // ===== REAL SERVERS - Pyramid Formation (centered) =====
+  // Row 1: Top (1 server)
+  {
+    id: 'hr-files',
+    name: 'HR-FILES',
+    type: 'real',
     status: 'normal',
     x: 0,
-    y: -150
+    y: -60
   },
-  { 
-    id: 'hr-files', 
-    name: 'HR-FILES', 
-    type: 'real', 
+  // Row 2: Middle (3 servers)
+  {
+    id: 'prod-db',
+    name: 'PROD-DB',
+    type: 'real',
     status: 'normal',
-    x: 200,
-    y: -100
+    x: -60,
+    y: 10
   },
-  { 
-    id: 'backup-sys', 
-    name: 'BACKUP-SYS', 
-    type: 'real', 
+  {
+    id: 'auth-server',
+    name: 'AUTH-SERVER',
+    type: 'real',
     status: 'normal',
-    x: 100,
-    y: 50
+    x: 0,
+    y: 10
   },
-  { 
-    id: 'file-server', 
-    name: 'FILE-SERVER', 
-    type: 'real', 
+  {
+    id: 'db-server',
+    name: 'Database',
+    type: 'real',
     status: 'normal',
-    x: -100,
-    y: 50
+    x: 60,
+    y: 10
+  },
+  // Row 3: Bottom (3 servers)
+  {
+    id: 'file-server',
+    name: 'FILE-SERVER',
+    type: 'real',
+    status: 'normal',
+    x: -60,
+    y: 80
+  },
+  {
+    id: 'backup-sys',
+    name: 'BACKUP-SYS',
+    type: 'real',
+    status: 'normal',
+    x: 0,
+    y: 80
+  },
+  {
+    id: 'web-server',
+    name: 'Web Prod',
+    type: 'real',
+    status: 'normal',
+    x: 60,
+    y: 80
   }
 ];
 
@@ -110,9 +155,16 @@ export const useNetworkStore = create<NetworkState>((set, get) => ({
     set((state) => {
       const existingIndex = state.nodes.findIndex((n) => n.id === node.id);
       if (existingIndex >= 0) {
-        // Merge updates (e.g., rename attacker with src_ip) without creating duplicates
+        // Node exists - merge but PRESERVE existing positions (don't overwrite x,y)
+        const existing = state.nodes[existingIndex];
         const updated = [...state.nodes];
-        updated[existingIndex] = { ...updated[existingIndex], ...node } as any;
+        updated[existingIndex] = {
+          ...existing,
+          ...node,
+          // Preserve existing positions if they exist
+          x: existing.x ?? node.x,
+          y: existing.y ?? node.y,
+        } as any;
         return { nodes: updated } as any;
       }
       return { nodes: [...state.nodes, node] } as any;

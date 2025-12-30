@@ -52,6 +52,8 @@ class HoneypotMonitor {
 			ignoreInitial: true,
 			awaitWriteFinish: { stabilityThreshold: 200, pollInterval: 50 },
 			persistent: true,
+			usePolling: true,
+			interval: 500,
 		});
 		watcher.on('change', (path) => this.handleLogChange(path));
 		try {

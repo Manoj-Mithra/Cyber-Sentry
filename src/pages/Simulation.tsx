@@ -14,12 +14,12 @@ import { Activity, Shield, AlertTriangle, Target, Bot } from 'lucide-react';
 
 const Simulation = () => {
   const navigate = useNavigate();
-  const { 
-    setSimulationActive, 
-    simulationActive, 
-    addAlert, 
+  const {
+    setSimulationActive,
+    simulationActive,
+    addAlert,
     updateThreatIntel,
-    nodes 
+    nodes
   } = useNetworkStore();
   const [simulationStep, setSimulationStep] = useState(0);
 
@@ -98,42 +98,46 @@ const Simulation = () => {
         const real = nodes.filter(n => n.type === 'real');
         const honeypots = nodes.filter(n => n.type === 'honeypot');
 
-        // Fixed positions for readability
-        const realPositions = [
-          { x: -240, y: -100 },
-          { x: 240, y: -80 },
-          { x: 0, y: 200 },
-          { x: -120, y: 80 },
-          { x: 120, y: 80 },
+        // FIXED SYMMETRIC POSITIONS - Honeypots in triangle, real servers in center grid
+        const honeypotPositions = [
+          { x: -200, y: -150 },  // Honeypot 1: TOP-LEFT
+          { x: 200, y: -150 },   // Honeypot 2: TOP-RIGHT
+          { x: 0, y: 200 },      // Honeypot 3: BOTTOM-CENTER
         ];
+
+        // Real servers in 2x3 grid centered
+        const realPositions = [
+          { x: 0, y: -70 },      // Row 1: center
+          { x: -70, y: 0 },      // Row 2: left
+          { x: 0, y: 0 },        // Row 2: center
+          { x: 70, y: 0 },       // Row 2: right
+          { x: -70, y: 70 },     // Row 3: left
+          { x: 0, y: 70 },       // Row 3: center
+          { x: 70, y: 70 },      // Row 3: right
+        ];
+
+        // Add real servers with fixed positions
         real.forEach((n, i) => {
           const p = realPositions[i % realPositions.length];
           add({ action: 'add-node', id: n.id, name: n.name, type: 'real', x: p.x, y: p.y });
         });
 
-        // Place honeypots spread around the real assets (no initial connections)
+        // Add honeypots with fixed triangle positions
         honeypots.forEach((n, idx) => {
-          const nearReal = real[idx % Math.max(real.length, 1)];
-          const base = nearReal ? realPositions[real.findIndex(r => r.id === nearReal.id) % realPositions.length] : { x: 0, y: 0 };
-          const offsetAngle = (2 * Math.PI / Math.max(honeypots.length, 1)) * idx;
-          const radius = 140;
-          const defaultX = Math.round(base.x + radius * Math.cos(offsetAngle));
-          const defaultY = Math.round(base.y + radius * Math.sin(offsetAngle));
-          const x = typeof n.x === 'number' ? n.x : defaultX;
-          const y = typeof n.y === 'number' ? n.y : defaultY;
-          add({ action: 'add-node', id: n.id, name: n.name || n.id, type: 'decoy', x, y });
+          const p = honeypotPositions[idx % honeypotPositions.length];
+          add({ action: 'add-node', id: n.id, name: n.name || n.id, type: 'decoy', x: p.x, y: p.y });
         });
 
         if (honeypots.length) (window as any).__firstDecoyId = honeypots[0].id;
       })
-      .catch(() => {});
-    
+      .catch(() => { });
+
     return () => {
       setSimulationActive(false);
     };
   }, []);
 
-  const startSimulation = () => {};
+  const startSimulation = () => { };
 
   const progressPercentage = 0;
 
@@ -155,7 +159,7 @@ const Simulation = () => {
         <p className="text-lg text-muted-foreground">
           Real-time honeypot telemetry. All systems monitored.
         </p>
-        
+
       </motion.div>
 
       {/* Status Cards */}

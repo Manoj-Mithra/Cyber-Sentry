@@ -182,7 +182,7 @@ app.get('/api/network/real', async (req, res) => {
 
 // Offline response for chatbot
 function generateOfflineResponse() {
-  return "🔌 **AI Chatbot Offline**\n\nThe CyberSentry AI Analyst is currently offline and unavailable.\n\nThe chatbot feature requires an AI service connection which is not configured at this time.\n\nIn the meantime, you can:\n• Monitor the dashboard for real-time threat alerts\n• View the network map for system status\n• Check honeypot activity in the live feed\n\nPlease contact your system administrator if you need AI assistance enabled.";
+  return "🔌 **AI Chatbot Offline**\n\nLocal LLM not found. The CyberSentry AI Analyst is operating in offline mode.\n\nTo enable AI features, configure a local LLM service or API connection.\n\nIn the meantime, you can:\n• Monitor the dashboard for real-time threat alerts\n• View the network map for system status\n• Check honeypot activity in the live feed\n\nContact your system administrator to configure AI assistance.";
 }
 
 // Chat Endpoint - Currently Offline
@@ -254,6 +254,10 @@ async function startServer() {
       let rawPaths = process.env.COWRIE_LOG_PATHS
         ? process.env.COWRIE_LOG_PATHS.split(',').map((s) => s.trim()).filter(Boolean)
         : [];
+
+      // Resolve relative paths from project root (two levels up from backend/src)
+      const projectRoot = path.join(__dirname, '..', '..');
+      rawPaths = rawPaths.map((p) => path.isAbsolute(p) ? p : path.join(projectRoot, p));
 
       // Auto-detect mounted cowrie logs in container/dev if env not set
       if (!rawPaths.length) {

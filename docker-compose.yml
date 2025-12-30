@@ -3,32 +3,31 @@ services:
     image: cowrie/cowrie
     container_name: cowrie1
     ports:
-      - "26022:2222"
+      - "2222:2222"
     volumes:
       - ./cowrie/log1:/cowrie/cowrie-git/var/log/cowrie
       - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
-      - ./cowrie/cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+      - ./cowrie/cowrie1.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
 
   cowrie2:
-    #":2233:2222"
     image: cowrie/cowrie
     container_name: cowrie2
     ports:
-      - "26023:2222"
+      - "2223:2222"
     volumes:
       - ./cowrie/log2:/cowrie/cowrie-git/var/log/cowrie
       - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
-      - ./cowrie/cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+      - ./cowrie/cowrie2.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
 
   cowrie3:
     image: cowrie/cowrie
     container_name: cowrie3
     ports:
-      - "26024:2222"
+      - "2224:2222"
     volumes:
       - ./cowrie/log3:/cowrie/cowrie-git/var/log/cowrie
       - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
-      - ./cowrie/cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+      - ./cowrie/cowrie3.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
 
   backend:
     build:
@@ -73,7 +72,5 @@ services:
     container_name: cybersentry-frontend
     ports:
       - "8080:80"
-    volumes:
-      - ./CYBERSENTRY.V2/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - backend
