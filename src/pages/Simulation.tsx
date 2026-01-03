@@ -23,8 +23,9 @@ const Simulation = () => {
   } = useNetworkStore();
   const [simulationStep, setSimulationStep] = useState(0);
 
-  const decoys = nodes.filter(n => n.type === 'decoy' || (n as any).type === 'honeypot');
-  const attackerNode = nodes.find(n => n.type === 'attacker');
+  // Count only actual honeypots (not attacker node)
+  const decoys = nodes.filter(n => (n.type === 'decoy' || (n as any).type === 'honeypot') && n.type !== 'attacker' && !n.id.includes('attacker'));
+  const attackerNode = nodes.find(n => n.type === 'attacker' || n.id === 'attacker');
   const threatText = attackerNode ? (attackerNode.status === 'contained' ? 'CONTAINED' : 'HIGH') : 'LOW';
   const threatSubtitle = threatText === 'LOW'
     ? 'No active incidents'
@@ -45,7 +46,15 @@ const Simulation = () => {
       addAlert({ text: `Incoming connection from ${data.src_ip}`, level: 'info' });
       updateThreatIntel({ property: 'sourceIp', value: data.src_ip } as any);
       if ((window as any).handleGraphEvent) {
-        (window as any).handleGraphEvent({ action: 'add-node', id: 'attacker', name: data.src_ip, type: 'attacker' });
+        // Use fixed position for attacker (Top Center) to ensure stability
+        (window as any).handleGraphEvent({
+          action: 'add-node',
+          id: 'attacker',
+          name: data.src_ip,
+          type: 'attacker',
+          x: 0,
+          y: -350
+        });
         (window as any).handleGraphEvent({ action: 'pulse-node', id: 'attacker' });
       }
     };

@@ -100,6 +100,94 @@ async function dbWrite() {
   }
 }
 
+// Real IP Mapping - stores actual IPs from TCP proxy
+// Key: Docker IP (172.18.0.1), Value: { realIp, honeypotId, timestamp }
+const realIpMapping = new Map();
+
+// Clean up old IP mappings (older than 5 minutes)
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, value] of realIpMapping) {
+    if (now - value.timestamp > 5 * 60 * 1000) {
+      realIpMapping.delete(key);
+    }
+  }
+}, 60000);
+
+// Get real IP for a honeypot (most recent connection)
+function getRealIp(honeypotId) {
+  for (const [, value] of realIpMapping) {
+    if (value.honeypotId === honeypotId) {
+      return value.realIp;
+    }
+  }
+  return null;
+}
+
+// Endpoint for TCP proxy to register real IPs
+app.post('/api/real-ip', express.json(), (req, res) => {
+  const { honeypotId, realIp, sessionId } = req.body;
+  if (!honeypotId || !realIp) {
+    return res.status(400).json({ error: 'honeypotId and realIp required' });
+  }
+
+  realIpMapping.set(sessionId || `${honeypotId}-${Date.now()}`, {
+    realIp,
+    honeypotId,
+    timestamp: Date.now()
+  });
+
+  console.log(`📍 Real IP registered: ${honeypotId} <- ${realIp}`);
+  res.json({ success: true });
+});
+
+// VirusTotal test endpoints
+const vtService = require('./virusTotalService');
+
+// Test VT API with a URL
+app.get('/api/vt/test-url', async (req, res) => {
+  const url = req.query.url || 'http://example.com';
+  try {
+    console.log(`[VT-TEST] Testing URL: ${url}`);
+    const result = await vtService.getUrlReputation(url);
+    res.json({ success: true, url, result });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Test VT API with a domain
+app.get('/api/vt/test-domain', async (req, res) => {
+  const domain = req.query.domain || 'example.com';
+  try {
+    console.log(`[VT-TEST] Testing domain: ${domain}`);
+    const result = await vtService.getDomainReputation(domain);
+    res.json({ success: true, domain, result });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// Simulate VT threat intel update (for testing frontend)
+app.post('/api/vt/simulate', async (req, res) => {
+  const testData = {
+    url: 'http://malware-test.example.com',
+    malicious: 15,
+    suspicious: 3,
+    harmless: 60,
+    reputation: -45,
+    threatFamily: 'Trojan.Generic',
+    malwareClassification: 'trojan',
+    categories: ['malware', 'phishing']
+  };
+  io.emit('threat-intel:update', { property: 'vtUrlReputation', value: testData });
+  console.log('[VT-TEST] Simulated VT data emitted to frontend');
+  res.json({ success: true, emitted: testData });
+});
+
+// Export getRealIp for honeypotMonitor
+global.getRealIp = getRealIp;
+
 // AI Chatbot is currently offline - no API integration
 
 // REST API Endpoints
@@ -180,15 +268,125 @@ app.get('/api/network/real', async (req, res) => {
   res.json({ nodes: [...realAssets, ...honeypots], isLive: true });
 });
 
+// Ollama configuration
+const OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434';
+const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'mistral';
+
+// CyberSentry system prompt for the AI (kept concise for faster responses)
+const CYBERSENTRY_SYSTEM_PROMPT = `You are CyberSentry AI, a cybersecurity analyst. Be brief and direct. Help with: threat analysis, honeypot activity, MITRE ATT&CK tactics, and defense recommendations. Keep answers under 3 sentences unless more detail is asked.`;
+
 // Offline response for chatbot
 function generateOfflineResponse() {
-  return "🔌 **AI Chatbot Offline**\n\nLocal LLM not found. The CyberSentry AI Analyst is operating in offline mode.\n\nTo enable AI features, configure a local LLM service or API connection.\n\nIn the meantime, you can:\n• Monitor the dashboard for real-time threat alerts\n• View the network map for system status\n• Check honeypot activity in the live feed\n\nContact your system administrator to configure AI assistance.";
+  return "🔌 **AI Chatbot Offline**\n\nLocal LLM not found at " + OLLAMA_URL + ". The CyberSentry AI Analyst is operating in offline mode.\n\nTo enable AI features:\n1. Install Ollama: https://ollama.ai\n2. Run: ollama run " + OLLAMA_MODEL + "\n3. Ensure Ollama is running on port 11434\n\nIn the meantime, you can:\n• Monitor the dashboard for real-time threat alerts\n• View the network map for system status\n• Check honeypot activity in the live feed";
 }
 
-// Chat Endpoint - Currently Offline
+// Store recent attack context for LLM analysis
+const attackContext = {
+  commands: [],
+  vtData: null,
+  sourceIp: null,
+  maxCommands: 10
+};
+
+// Add command to attack context
+function addAttackContext(cmd) {
+  attackContext.commands.push(cmd);
+  if (attackContext.commands.length > attackContext.maxCommands) {
+    attackContext.commands.shift();
+  }
+}
+
+// Automatic LLM threat analysis
+async function analyzeAttackWithLLM(alertData, vtData = null) {
+  const threatAnalysisPrompt = `You are CyberSentry AI Threat Analyst. Analyze this honeypot attack and provide a brief threat assessment.
+
+ATTACK DATA:
+- Alert: ${alertData.text || alertData}
+- Source IP: ${attackContext.sourceIp || 'Unknown'}
+- Recent Commands: ${attackContext.commands.slice(-5).join(', ') || 'None captured'}
+
+${vtData ? `VIRUSTOTAL ANALYSIS:
+- URL/Domain: ${vtData.url || vtData.domain || 'N/A'}
+- Malicious: ${vtData.malicious || 0} engines
+- Reputation: ${vtData.reputation || 'N/A'}
+- Threat Family: ${vtData.threatFamily || 'Unknown'}
+- Classification: ${vtData.malwareClassification || 'Unknown'}` : ''}
+
+Provide a brief threat assessment (2-3 sentences) including:
+1. Threat severity (Low/Medium/High/Critical)
+2. Attack type/technique
+3. Recommended action`;
+
+  try {
+    const url = `${OLLAMA_URL}/api/generate`;
+    const payload = {
+      model: OLLAMA_MODEL,
+      prompt: threatAnalysisPrompt,
+      stream: false,
+      options: {
+        temperature: 0.3,
+        num_predict: 150,
+        num_ctx: 1024
+      }
+    };
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error(`Ollama error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.response || 'Analysis unavailable';
+  } catch (err) {
+    console.warn('[LLM] Analysis failed:', err.message);
+    return null;
+  }
+}
+
+// Export for use in honeypotMonitor
+global.analyzeAttackWithLLM = analyzeAttackWithLLM;
+global.addAttackContext = addAttackContext;
+global.attackContext = attackContext;
+
+// Call Ollama API for chat completion
+async function callOllama(userMessage) {
+  const url = `${OLLAMA_URL}/api/generate`;
+
+  const payload = {
+    model: OLLAMA_MODEL,
+    prompt: `${CYBERSENTRY_SYSTEM_PROMPT}\n\nUser: ${userMessage}\n\nAssistant:`,
+    stream: false,
+    options: {
+      temperature: 0.5,
+      top_p: 0.8,
+      num_predict: 250,      // Balanced for complete responses
+      num_ctx: 1024,         // Reasonable context
+      stop: ["User:", "\n\nUser", "\nUser:"]
+    }
+  };
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama API error: ${response.status} ${response.statusText}`);
+  }
+
+  const data = await response.json();
+  return data.response || data.message?.content || 'No response from model';
+}
+
+// Chat Endpoint - Connected to Ollama LLM
 app.post('/api/chat', async (req, res) => {
   try {
-    console.log('💬 Chat API called - returning offline message');
     const { message } = req.body || {};
     if (!message || typeof message !== 'string') {
       return res.status(400).json({ error: 'message is required and must be a string' });
@@ -198,9 +396,18 @@ app.post('/api/chat', async (req, res) => {
       return res.status(400).json({ error: 'message cannot be empty' });
     }
 
-    // AI Chatbot is offline - return offline message
-    const offlineResponse = generateOfflineResponse();
-    return res.json({ text: offlineResponse, used: 'offline' });
+    console.log('💬 Chat API called - querying Ollama LLM');
+
+    // Try to call Ollama
+    try {
+      const aiResponse = await callOllama(message.trim());
+      console.log('✅ Ollama response received');
+      return res.json({ text: aiResponse, used: 'ollama' });
+    } catch (ollamaError) {
+      console.warn('⚠️ Ollama unavailable:', ollamaError.message);
+      // Fall back to offline message if Ollama is not available
+      return res.json({ text: generateOfflineResponse(), used: 'offline' });
+    }
   } catch (err) {
     console.error('Chat endpoint error:', err);
     return res.json({ text: generateOfflineResponse(), used: 'offline' });

@@ -23,7 +23,7 @@ class SocketManager {
   connect() {
     if (!this.socket) {
       // Connect directly to backend first
-      const options = { autoConnect: true, path: '/socket.io', transports: ['websocket','polling'], withCredentials: false } as const;
+      const options = { autoConnect: true, path: '/socket.io', transports: ['websocket', 'polling'], withCredentials: false } as const;
       const tryDirectBackend = () => io(this.makeUrl(), options);
       const trySameOrigin = () => io(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`, options);
       let socket = tryDirectBackend();
@@ -69,6 +69,14 @@ class SocketManager {
         } else {
           w.__threatIntelBuffer = w.__threatIntelBuffer || [];
           w.__threatIntelBuffer.push(data);
+        }
+      });
+
+      // AI Analysis events from LLM
+      socket.on('ai:analysis', (data: any) => {
+        const w = window as any;
+        if (w.handleChatEvent) {
+          w.handleChatEvent({ text: `🔬 **AI Threat Analysis**\n\n${data.text}`, type: 'analysis' });
         }
       });
 
@@ -121,7 +129,7 @@ class SocketManager {
       // If cannot connect in time, switch to port 3002 automatically
       const fallbackTimer = setTimeout(() => {
         if (!socket.connected) {
-          try { socket.close(); } catch {}
+          try { socket.close(); } catch { }
           socket = trySameOrigin();
         }
       }, 1500);
@@ -160,7 +168,7 @@ class SocketManager {
         { delay: 1000, terminal: { type: 'command', text: 'whoami && hostname' }, graph: { action: 'data-probe', id: 'decoy-1' } },
         { delay: 700, terminal: { type: 'output', text: 'admin\nhr-files-01' }, threatIntel: { property: 'suspectedGroup', value: 'APT28 (Fancy Bear)', confidence: 85 } },
         { delay: 900, terminal: { type: 'command', text: 'cat /home/admin/passwords.txt' }, graph: { action: 'attack-intensify', from: 'attacker', to: 'decoy-1' } },
-        { delay: 1200, terminal: { type: 'output', text: '=== EMPLOYEE CREDENTIALS ===\nadmin:password123\njdoe:Winter2023!' } , graph: { action: 'critical-data-exposed', id: 'decoy-1' }, alert: { text: 'CRITICAL: Sensitive data accessed on decoy!', level: 'critical' } },
+        { delay: 1200, terminal: { type: 'output', text: '=== EMPLOYEE CREDENTIALS ===\nadmin:password123\njdoe:Winter2023!' }, graph: { action: 'critical-data-exposed', id: 'decoy-1' }, alert: { text: 'CRITICAL: Sensitive data accessed on decoy!', level: 'critical' } },
         { delay: 1500, terminal: { type: 'alert', text: '🚨 Deception Network Engaged' }, graph: { action: 'decoy-revealed', id: 'decoy-1' }, threatIntel: { property: 'status', value: 'Contained' } },
         { delay: 900, terminal: { type: 'output', text: 'Connection reset by peer' }, graph: { action: 'connection-severed', from: 'attacker', to: 'decoy-1' } },
         { delay: 1000, terminal: { type: 'alert', text: '🛡️ ATTACKER CONTAINED IN CONTROLLED ENVIRONMENT' }, graph: { action: 'full-containment', id: 'attacker' }, alert: { text: 'SUCCESS: Attacker contained. No real assets compromised.', level: 'success' } },

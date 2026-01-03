@@ -17,7 +17,7 @@ export const AIChatbot = () => {
     {
       id: '1',
       type: 'system',
-      text: '🔌 CyberSentry AI Analyst is currently **offline**.\n\nThe AI chat feature is unavailable at this time. You can still monitor the dashboard, view network status, and check honeypot activity.\n\nContact your administrator to enable AI assistance.',
+      text: '🛡️ **CyberSentry AI Analyst** is online and ready.\n\nI can help you with:\n• Analyzing security threats and attack patterns\n• Explaining honeypot activity and attacker behaviors\n• MITRE ATT&CK tactics and techniques\n• Defense recommendations\n\nHow can I assist you today?',
       timestamp: new Date()
     }
   ]);

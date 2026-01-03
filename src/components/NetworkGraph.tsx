@@ -18,7 +18,7 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
   const draggingNodeRef = useRef<string | null>(null);
   const mousePrevRef = useRef<{ x: number; y: number } | null>(null);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
-  
+
   // Ensure a node exists by id; if missing, create a reasonable default
   const ensureNodeExists = (id: string, fallback: { name?: string; type?: 'real' | 'decoy' | 'attacker' } = {}) => {
     const { addNode } = useNetworkStore.getState();
@@ -29,8 +29,8 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
         name: fallback.name || id.toUpperCase(),
         type: fallback.type || 'decoy',
         status: 'normal',
-        x: Math.random() * dimensions.width - dimensions.width / 2,
-        y: Math.random() * dimensions.height - dimensions.height / 2,
+        x: 0,
+        y: -300,
       } as any);
     }
   };
@@ -154,7 +154,7 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
       from: mapId(command.from),
       to: mapId(command.to),
     };
-    
+
     switch (mapped.action) {
       case 'add-node':
         const newNode = {
@@ -162,22 +162,22 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
           name: mapped.name || mapped.label || mapped.id,
           type: mapped.type || mapped.group || 'decoy',
           status: 'normal' as const,
-          x: mapped.x || Math.random() * dimensions.width - dimensions.width / 2,
-          y: mapped.y || Math.random() * dimensions.height - dimensions.height / 2,
+          x: mapped.x || 0,
+          y: mapped.y || -300,
         };
         addNode(newNode);
         break;
-      
+
       case 'pulse-node':
         updateNode(mapped.id, { status: 'scanning' });
         setTimeout(() => updateNode(mapped.id, { status: 'normal' }), 900);
         break;
-      
+
       case 'highlight-node':
         ensureNodeExists(mapped.id, { type: 'decoy' });
         updateNode(mapped.id, { status: 'highlighted' });
         break;
-      
+
       case 'draw-line':
         ensureNodeExists(mapped.from);
         ensureNodeExists(mapped.to);
@@ -191,22 +191,22 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
           color: mapped.color,
         });
         break;
-        
+
       case 'scanning-pulse':
         updateNode(mapped.id, { status: 'scanning' });
         setTimeout(() => updateNode(mapped.id, { status: 'normal' }), 2000);
         break;
-        
+
       case 'scan-wave':
         // Create scanning wave effect
         updateNode(mapped.from, { status: 'scanning-intense' });
         setTimeout(() => updateNode(mapped.from, { status: 'normal' }), 900);
         break;
-        
+
       case 'target-lock':
         updateNode(mapped.id, { status: 'target-locked' });
         break;
-        
+
       case 'attack-initiate':
         // Draw attack line with dramatic effect
         const attackLinkId = `${mapped.from}-${mapped.to}`;
@@ -220,7 +220,7 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
         });
         updateNode(mapped.to, { status: 'under-attack' });
         break;
-        
+
       case 'attack-intensify':
         const intensifyLinkId = `${mapped.from}-${mapped.to}`;
         const existingLink = links.find(l => l.id === intensifyLinkId);
@@ -235,13 +235,13 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
           }, 50);
         }
         break;
-        
+
       case 'breach-success':
         updateNode(mapped.id, { status: 'breached' });
         // Explosion effect simulation
         setTimeout(() => updateNode(mapped.id, { status: 'compromised' }), 500);
         break;
-        
+
       case 'establish-connection':
         const connLinkId = `${mapped.from}-${mapped.to}`;
         addLink({
@@ -253,31 +253,31 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
           color: 'hsl(var(--cyber-accent))',
         });
         break;
-        
+
       case 'system-compromise':
         updateNode(mapped.id, { status: 'compromised' });
         break;
-        
+
       case 'data-probe':
       case 'deep-scan':
         updateNode(mapped.id, { status: 'being-scanned' });
         setTimeout(() => updateNode(mapped.id, { status: 'compromised' }), 1000);
         break;
-        
+
       case 'treasure-found':
       case 'critical-data-exposed':
         updateNode(mapped.id, { status: 'data-exposed' });
         break;
-        
+
       case 'connection-severed':
         const severLinkId = `${mapped.from}-${mapped.to}`;
         removeLink(severLinkId);
         break;
-        
+
       case 'decoy-revealed':
         updateNode(mapped.id, { status: 'decoy-revealed' });
         break;
-        
+
       case 'full-containment':
         updateNode(mapped.id, { status: 'contained' });
         break;
@@ -358,15 +358,15 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
   const getNodeGlow = (node: any) => {
     switch (node.status) {
       case 'highlighted': return 'animate-pulse-secondary';
-      case 'scanning': return 'animate-pulse-primary animate-bounce';
-      case 'scanning-intense': return 'animate-pulse-primary animate-ping';
-      case 'target-locked': return 'animate-pulse-danger animate-bounce';
-      case 'under-attack': return 'animate-pulse-danger animate-spin';
-      case 'breached': return 'animate-pulse animate-bounce';
+      case 'scanning': return 'animate-pulse-primary';
+      case 'scanning-intense': return 'animate-pulse-primary';
+      case 'target-locked': return 'animate-pulse-danger';
+      case 'under-attack': return 'animate-pulse-danger';
+      case 'breached': return 'animate-pulse-danger';
       case 'compromised': return 'animate-pulse-danger';
-      case 'being-scanned': return 'animate-pulse-secondary animate-spin';
-      case 'data-exposed': return 'animate-pulse-danger animate-pulse';
-      case 'decoy-revealed': return 'animate-pulse-secondary animate-ping';
+      case 'being-scanned': return 'animate-pulse-secondary';
+      case 'data-exposed': return 'animate-pulse-danger';
+      case 'decoy-revealed': return 'animate-pulse-secondary';
       case 'contained': return 'animate-pulse-primary';
       default: return '';
     }
@@ -401,7 +401,7 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
         <svg
           ref={svgRef}
           className="w-full h-full"
-          viewBox={`${-dimensions.width/2} ${-dimensions.height/2} ${dimensions.width} ${dimensions.height}`}
+          viewBox={`${-dimensions.width / 2} ${-dimensions.height / 2} ${dimensions.width} ${dimensions.height}`}
           onMouseDown={handlePanStart}
           onMouseMove={onSvgMouseMove}
           onMouseUp={onSvgMouseUp}
@@ -422,109 +422,112 @@ export const NetworkGraph = ({ className = '' }: NetworkGraphProps) => {
                 strokeWidth="1"
               />
             </pattern>
-            
+
             {/* Glowing effects */}
             <filter id="glow">
-              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-              <feMerge> 
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
+              <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
           </defs>
-          
+
           <rect
             width="100%"
             height="100%"
             fill="url(#grid)"
-            x={-dimensions.width/2}
-            y={-dimensions.height/2}
+            x={-dimensions.width / 2}
+            y={-dimensions.height / 2}
           />
 
           <g transform={`translate(${pan.x}, ${pan.y}) scale(${scale})`}>
-          {/* Network links */}
-          {links.map((link) => {
-            const sourceNode = nodes.find(n => n.id === link.source);
-            const targetNode = nodes.find(n => n.id === link.target);
-            
-            if (!sourceNode || !targetNode) return null;
-            
-            const pathId = `path-${link.id}`;
-            const x1 = sourceNode.x || 0;
-            const y1 = sourceNode.y || 0;
-            const x2 = targetNode.x || 0;
-            const y2 = targetNode.y || 0;
+            {/* Network links */}
+            {links.map((link) => {
+              const sourceNode = nodes.find(n => n.id === link.source);
+              const targetNode = nodes.find(n => n.id === link.target);
 
-            return (
-              <g key={link.id}>
-                <defs>
-                  <path id={pathId} d={`M ${x1} ${y1} L ${x2} ${y2}`} />
-                </defs>
-                <line
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  stroke={link.color || 'hsl(var(--cyber-accent))'}
-                  strokeWidth={link.status === 'intense-attack' ? "6" : link.status === 'attacking' ? "4" : "3"}
-                  filter="url(#glow)"
-                  className={
-                    link.status === 'attacking' ? 'animate-pulse animate-ping' :
-                    link.status === 'intense-attack' ? 'animate-pulse animate-bounce' :
-                    link.status === 'established' ? 'animate-pulse-secondary' :
-                    link.status === 'pulsing' ? 'animate-laser-pulse' : ''
-                  }
+              if (!sourceNode || !targetNode) return null;
+
+              const pathId = `path-${link.id}`;
+              const x1 = sourceNode.x || 0;
+              const y1 = sourceNode.y || 0;
+              const x2 = targetNode.x || 0;
+              const y2 = targetNode.y || 0;
+
+              return (
+                <g key={link.id}>
+                  <defs>
+                    <path id={pathId} d={`M ${x1} ${y1} L ${x2} ${y2}`} />
+                  </defs>
+                  <motion.line
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    x1={x1}
+                    y1={y1}
+                    x2={x2}
+                    y2={y2}
+                    stroke={link.color || 'hsl(var(--cyber-accent))'}
+                    strokeWidth={link.status === 'intense-attack' ? "6" : link.status === 'attacking' ? "4" : "3"}
+                    filter="url(#glow)"
+                    className={
+                      link.status === 'attacking' ? 'animate-pulse' :
+                        link.status === 'intense-attack' ? 'animate-pulse' :
+                          link.status === 'established' ? 'animate-pulse-secondary' :
+                            link.status === 'pulsing' ? 'animate-laser-pulse' : ''
+                    }
+                  />
+                  {/* Animated packet */}
+                  <circle r="3" fill={link.color || 'hsl(var(--cyber-accent))'} filter="url(#glow)">
+                    <animateMotion dur="2s" repeatCount="indefinite">
+                      <mpath href={`#${pathId}`} />
+                    </animateMotion>
+                  </circle>
+                </g>
+              );
+            })}
+
+            {/* Network nodes */}
+            {nodes.map((node) => (
+              <g key={node.id}>
+                {/* Hover ring */}
+                <circle
+                  cx={node.x || 0}
+                  cy={node.y || 0}
+                  r="26"
+                  fill="transparent"
+                  stroke={hoveredNodeId === node.id ? 'hsl(var(--cyber-accent))' : 'transparent'}
+                  strokeWidth="2"
+                  opacity={hoveredNodeId === node.id ? 0.7 : 0}
                 />
-                {/* Animated packet */}
-                <circle r="3" fill={link.color || 'hsl(var(--cyber-accent))'} filter="url(#glow)">
-                  <animateMotion dur="2s" repeatCount="indefinite">
-                    <mpath href={`#${pathId}`} />
-                  </animateMotion>
-                </circle>
+                <circle
+                  cx={node.x || 0}
+                  cy={node.y || 0}
+                  r="20"
+                  fill={(node as any).colorOverride || getNodeColor(node)}
+                  filter="url(#glow)"
+                  className={`cursor-pointer transition-all duration-300 ${getNodeGlow(node)}`}
+                  strokeWidth="2"
+                  stroke="hsl(var(--glass-border))"
+                  onMouseEnter={() => setHoveredNodeId(node.id)}
+                  onMouseLeave={() => setHoveredNodeId(prev => (prev === node.id ? null : prev))}
+                  onMouseDown={onNodeMouseDown(node.id)}
+                />
+                <text
+                  x={node.x || 0}
+                  y={(node.y || 0) + 35}
+                  textAnchor="middle"
+                  className="font-mono text-xs fill-foreground"
+                  filter="url(#glow)"
+                >
+                  {node.name}
+                </text>
               </g>
-            );
-          })}
-
-          {/* Network nodes */}
-          {nodes.map((node) => (
-            <g key={node.id}>
-              {/* Hover ring */}
-              <circle
-                cx={node.x || 0}
-                cy={node.y || 0}
-                r="26"
-                fill="transparent"
-                stroke={hoveredNodeId === node.id ? 'hsl(var(--cyber-accent))' : 'transparent'}
-                strokeWidth="2"
-                opacity={hoveredNodeId === node.id ? 0.7 : 0}
-              />
-              <circle
-                cx={node.x || 0}
-                cy={node.y || 0}
-                r="20"
-                fill={(node as any).colorOverride || getNodeColor(node)}
-                filter="url(#glow)"
-                className={`cursor-pointer transition-all duration-300 ${getNodeGlow(node)}`}
-                strokeWidth="2"
-                stroke="hsl(var(--glass-border))"
-                onMouseEnter={() => setHoveredNodeId(node.id)}
-                onMouseLeave={() => setHoveredNodeId(prev => (prev === node.id ? null : prev))}
-                onMouseDown={onNodeMouseDown(node.id)}
-              />
-              <text
-                x={node.x || 0}
-                y={(node.y || 0) + 35}
-                textAnchor="middle"
-                className="font-mono text-xs fill-foreground"
-                filter="url(#glow)"
-              >
-                {node.name}
-              </text>
-            </g>
-          ))}
+            ))}
           </g>
         </svg>
-        
+
         {/* Network status overlay */}
         <div className="absolute top-4 left-4">
           <div className="glass-panel p-3">

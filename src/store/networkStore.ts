@@ -32,6 +32,35 @@ export interface ThreatIntelData {
   tactic?: string;
   technique?: string;
   confidence?: number;
+  // VirusTotal IP reputation
+  vtReputation?: {
+    malicious: number;
+    suspicious: number;
+    harmless: number;
+    undetected?: number;
+    country?: string;
+    asn?: string;
+    asOwner?: string;
+    tags?: string[];
+    network?: string;
+  };
+  // VirusTotal URL/domain reputation
+  vtUrlReputation?: {
+    url?: string;
+    domain?: string;
+    malicious: number;
+    suspicious: number;
+    harmless: number;
+    categories?: string[];
+    // Extended fields
+    reputation?: number;
+    threatFamily?: string;
+    malwareClassification?: string;
+    threatNames?: string[];
+  };
+  // VT Analysis status
+  vtStatus?: 'idle' | 'analyzing' | 'complete' | 'error';
+  vtStatusMessage?: string;
 }
 
 interface NetworkState {
