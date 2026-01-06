@@ -1,6 +1,8 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Terminal, Network, Brain } from 'lucide-react';
+import { Shield, Terminal, Network, Brain, Globe } from 'lucide-react';
+import GlobeModal from './GlobeModal';
+import { Button } from '@/components/ui/button';
 
 interface LayoutProps {
   children: ReactNode;
@@ -8,6 +10,7 @@ interface LayoutProps {
 
 export const Layout = ({ children }: LayoutProps) => {
   const [now, setNow] = useState<string>(new Date().toLocaleTimeString());
+  const [isGlobeOpen, setIsGlobeOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date().toLocaleTimeString()), 1000);
@@ -49,7 +52,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 </p>
               </div>
             </div>
-            
+
             {/* Status indicators */}
             <div className="flex items-center gap-4 ml-8">
               <div className="flex items-center gap-2">
@@ -67,6 +70,15 @@ export const Layout = ({ children }: LayoutProps) => {
                 <span className="text-xs text-muted-foreground">AI</span>
                 <div className="w-2 h-2 bg-cyber-primary rounded-full animate-pulse-primary"></div>
               </div>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-cyber-accent hover:text-cyber-primary hover:bg-cyber-primary/10 ml-2"
+                onClick={() => setIsGlobeOpen(true)}
+              >
+                <Globe className="w-5 h-5" />
+              </Button>
             </div>
           </div>
 
@@ -89,6 +101,7 @@ export const Layout = ({ children }: LayoutProps) => {
           <p className="text-xs text-muted-foreground">CyberSentry V2 © Void {new Date().getFullYear()}</p>
         </div>
       </footer>
+      <GlobeModal open={isGlobeOpen} onOpenChange={setIsGlobeOpen} />
     </div>
   );
 };

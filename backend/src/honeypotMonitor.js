@@ -323,6 +323,21 @@ class HoneypotMonitor {
 				}
 				break;
 			}
+			case 'cowrie.session.closed': {
+				const exitIp = resolveRealIp(event.src_ip);
+				console.log(`[HP:${this.honeypotId}] session closed`, exitIp);
+
+				// 1. Terminal Indication
+				this.io.emit('terminal:live', { output: `[System] Connection closed. Session terminated for ${exitIp}.` });
+
+				// 2. Visual Indication (Sever line)
+				this.io.emit('graph:command', { action: 'connection-severed', from: 'attacker', to: this.honeypotId });
+
+				// 3. Alert
+				this.io.emit('alert:new', { text: `Attacker ${exitIp} disconnected.`, level: 'success' });
+
+				break;
+			}
 		}
 	}
 }

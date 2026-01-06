@@ -3,7 +3,7 @@ services:
     image: cowrie/cowrie
     container_name: cowrie1
     ports:
-      - "12222:2222" # Internal port - TCP proxy forwards here
+      - "127.0.0.1:12222:2222" # Localhost only - TCP proxy forwards here
     volumes:
       - ./cowrie/log1:/cowrie/cowrie-git/var/log/cowrie
       - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
@@ -13,7 +13,7 @@ services:
     image: cowrie/cowrie
     container_name: cowrie2
     ports:
-      - "12223:2222" # Internal port - TCP proxy forwards here
+      - "127.0.0.1:12223:2222" # Localhost only - TCP proxy forwards here
     volumes:
       - ./cowrie/log2:/cowrie/cowrie-git/var/log/cowrie
       - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
@@ -23,7 +23,7 @@ services:
     image: cowrie/cowrie
     container_name: cowrie3
     ports:
-      - "12224:2222" # Internal port - TCP proxy forwards here
+      - "127.0.0.1:12224:2222" # Localhost only - TCP proxy forwards here
     volumes:
       - ./cowrie/log3:/cowrie/cowrie-git/var/log/cowrie
       - ./cowrie/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
@@ -58,7 +58,7 @@ services:
       - 8.8.8.8
       - 8.8.4.4
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
     volumes:
       - ./backend/database.json:/app/database.json
       - ./cowrie/log1:/cowrie-logs/log1:ro
@@ -77,6 +77,6 @@ services:
       dockerfile: ./CYBERSENTRY.V2/frontend.Dockerfile
     container_name: cybersentry-frontend
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     depends_on:
       - backend
