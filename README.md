@@ -2,6 +2,32 @@
 
 > **Created by Team Void**
 
+A full-stack cyber deception platform that deploys SSH honeypots to attract, monitor, and contain attackers in real-time with an interactive visualization dashboard.
+
+## ✨ Key Features
+
+| Feature | Description |
+|---------|-------------|
+| 🍯 **3 SSH Honeypots** | Cowrie-based traps on ports 2222, 2223, 2224 |
+| 📊 **Real-Time Dashboard** | Live attack visualization with WebSocket updates |
+| 🌐 **3D Globe View** | Geographic attack origin mapping |
+| 🔗 **Network Graph** | Interactive force-directed topology |
+| 🔍 **VirusTotal Integration** | IP/URL reputation enrichment |
+| 🤖 **AI Analysis** | Optional Ollama LLM threat assessment |
+| 🛡️ **Auto-Containment** | Windows firewall blocking on breach |
+
+
+
+## 🔧 Tech Stack
+
+| Layer | Technologies |
+|-------|--------------|
+| **Frontend** | React 18, TypeScript, Vite, TailwindCSS, Three.js |
+| **Backend** | Node.js, Express 5, Socket.IO |
+| **Honeypots** | Cowrie (Docker) |
+| **Threat Intel** | VirusTotal API |
+| **Orchestration** | Docker Compose |
+
 ---
 
 ## ⚠️ DISCLAIMER
@@ -35,9 +61,9 @@ docker compose up --build -d
 ```powershell
 netsh advfirewall firewall add rule name="CyberSentry-Frontend" dir=in action=allow protocol=tcp localport=8080
 netsh advfirewall firewall add rule name="CyberSentry-Backend" dir=in action=allow protocol=tcp localport=3001
-netsh advfirewall firewall add rule name="CyberSentry-Honeypot1" dir=in action=allow protocol=tcp localport=2222
-netsh advfirewall firewall add rule name="CyberSentry-Honeypot2" dir=in action=allow protocol=tcp localport=2223
-netsh advfirewall firewall add rule name="CyberSentry-Honeypot3" dir=in action=allow protocol=tcp localport=2224
+netsh advfirewall firewall add rule name="CyberSentry-Honeypot1" dir=in action=allow protocol=tcp localport=12222
+netsh advfirewall firewall add rule name="CyberSentry-Honeypot2" dir=in action=allow protocol=tcp localport=12223
+netsh advfirewall firewall add rule name="CyberSentry-Honeypot3" dir=in action=allow protocol=tcp localport=12224
 ```
 
 ### Step 4: Access Dashboard
@@ -193,6 +219,13 @@ netsh advfirewall firewall delete rule name="CyberSentry-Honeypot3"
 |----------|----------|
 | `admin` | `password123` |
 | `root` | `password123` |
+
+---
+
+## 📚 Documentation
+
+- **[PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)** - High-level architecture and features
+- **[TECHNICAL_DEEP_DIVE.md](TECHNICAL_DEEP_DIVE.md)** - Comprehensive technical documentation
 
 ---
 
