@@ -1,11 +1,7 @@
 /**
  * TCP Proxy for CyberSentry Honeypots
- * 
- * This script runs on the Windows host and:
- * 1. Listens on ports 2222, 2223, 2224
- * 2. Captures the real source IP of incoming connections
- * 3. Forwards traffic to Docker containers on internal ports
- * 4. Notifies the backend about real IP mappings
+ * Runs on the Windows host.
+ * Usage: node backend/src/proxies/tcpProxy.js
  */
 
 const net = require('net');

@@ -4,15 +4,15 @@ const { Server } = require('socket.io');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
-// Load environment variables from possible locations (nested repo layout)
+// Load environment variables
 (() => {
   try {
     const dotenv = require('dotenv');
     const candidates = [
-      path.join(__dirname, '.env'), // backend/src/.env (unlikely)
-      path.join(__dirname, '..', '.env'), // backend/.env
-      path.join(__dirname, '..', '..', '.env'), // project inner root
-      path.join(__dirname, '..', '..', '..', '.env'), // project outer root
+      path.join(__dirname, '.env'),
+      path.join(__dirname, '..', '.env'),
+      path.join(__dirname, '..', '..', '.env'),
+      path.join(__dirname, '..', '..', '..', '.env'),
     ];
     for (const p of candidates) {
       if (fs.existsSync(p)) {
@@ -20,18 +20,13 @@ const fs = require('fs');
         break;
       }
     }
-  } catch (_) {
-    // dotenv not installed yet; will be installed via package.json
-  }
+  } catch (_) {}
 })();
 
-// Simulation engine disabled in live mode
-const { startSimulation } = require('./utils/simulationEngine');
 const SSHBridge = require('./sshBridge');
 const HoneypotMonitor = require('./honeypotMonitor');
-// Gemini AI integration removed - chatbot operates in offline mode
 
-// Lightweight JSON persistence (avoid ESM/CJS lowdb friction)
+// JSON database path
 const dbPath = path.join(__dirname, '..', 'database.json');
 let db = { decoys: [], isSimulating: false };
 
@@ -59,7 +54,6 @@ try {
   const extraRoutes = require('./routes/api');
   app.use('/api', extraRoutes);
 } catch (_) {
-  // routes are optional
 }
 
 // Database initialization and helpers
@@ -168,7 +162,7 @@ app.get('/api/vt/test-domain', async (req, res) => {
   }
 });
 
-// Simulate VT threat intel update (for testing frontend)
+// Simulate VT threat intel update
 app.post('/api/vt/simulate', async (req, res) => {
   const testData = {
     url: 'http://malware-test.example.com',
@@ -187,8 +181,6 @@ app.post('/api/vt/simulate', async (req, res) => {
 
 // Export getRealIp for honeypotMonitor
 global.getRealIp = getRealIp;
-
-// AI Chatbot is currently offline - no API integration
 
 // REST API Endpoints
 app.get('/api/network', async (req, res) => {
@@ -250,9 +242,9 @@ app.post('/api/command/live', async (req, res) => {
   }
 });
 
-// Real network status (static sample; in practice, load from DB or discovery)
+// Real network status
 app.get('/api/network/real', async (req, res) => {
-  // Static real assets for demo; extend as needed
+  // Static real assets
   const realAssets = [
     { id: 'web-server', name: 'Web Prod', type: 'real', status: 'normal' },
     { id: 'db-server', name: 'Database', type: 'real', status: 'normal' }
@@ -260,7 +252,7 @@ app.get('/api/network/real', async (req, res) => {
   // Honeypots derived from configured monitors
   const configured = (global.__honeypots || []).map((hp) => hp.id);
   const hpIds = [...configured];
-  // Pad up to 3 honeypots for UI layout if fewer are configured
+  // Ensure at least 3 honeypots for UI
   for (let i = hpIds.length; i < 3; i++) {
     hpIds.push(`honeypot-${i + 1}`);
   }
@@ -272,7 +264,7 @@ app.get('/api/network/real', async (req, res) => {
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434';
 const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'mistral';
 
-// CyberSentry system prompt for the AI (kept concise for faster responses)
+// CyberSentry AI system prompt
 const CYBERSENTRY_SYSTEM_PROMPT = `You are CyberSentry AI, a cybersecurity analyst. Be brief and direct. Help with: threat analysis, honeypot activity, MITRE ATT&CK tactics, and defense recommendations. Keep answers under 3 sentences unless more detail is asked.`;
 
 // Offline response for chatbot
@@ -364,8 +356,8 @@ async function callOllama(userMessage) {
     options: {
       temperature: 0.5,
       top_p: 0.8,
-      num_predict: 250,      // Balanced for complete responses
-      num_ctx: 1024,         // Reasonable context
+      num_predict: 250,
+      num_ctx: 1024,
       stop: ["User:", "\n\nUser", "\nUser:"]
     }
   };
@@ -405,7 +397,7 @@ app.post('/api/chat', async (req, res) => {
       return res.json({ text: aiResponse, used: 'ollama' });
     } catch (ollamaError) {
       console.warn('⚠️ Ollama unavailable:', ollamaError.message);
-      // Fall back to offline message if Ollama is not available
+      // Fallback to offline response
       return res.json({ text: generateOfflineResponse(), used: 'offline' });
     }
   } catch (err) {
@@ -419,7 +411,7 @@ io.on('connection', async (socket) => {
   try {
     await dbRead();
     socket.emit('network:update', db);
-    // Emit a test alert on connect to verify frontend wiring
+    // Emit test alert on connect
     socket.emit('alert:new', { text: 'Connected to CyberSentry backend', level: 'info' });
     console.log('🔌 Client connected:', socket.id);
 
@@ -462,11 +454,11 @@ async function startServer() {
         ? process.env.COWRIE_LOG_PATHS.split(',').map((s) => s.trim()).filter(Boolean)
         : [];
 
-      // Resolve relative paths from project root (two levels up from backend/src)
+      // Resolve log paths
       const projectRoot = path.join(__dirname, '..', '..');
       rawPaths = rawPaths.map((p) => path.isAbsolute(p) ? p : path.join(projectRoot, p));
 
-      // Auto-detect mounted cowrie logs in container/dev if env not set
+      // Auto-detect cowrie log paths
       if (!rawPaths.length) {
         const candidates = [
           path.join('/', 'cowrie-logs', 'log1', 'cowrie.json'),

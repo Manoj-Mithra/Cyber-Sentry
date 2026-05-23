@@ -1,13 +1,7 @@
 /**
- * VirusTotal Proxy Service for CyberSentry
- * 
- * This proxy runs on the Windows HOST machine (not in Docker)
- * to handle VirusTotal API calls, bypassing Docker's DNS issues.
- * 
- * The Docker backend calls this proxy via host.docker.internal:3002
- * and this proxy makes the actual VT API requests.
- * 
- * Usage: node backend/src/vtProxy.js
+ * VirusTotal Proxy Service
+ * Runs on the Windows host.
+ * Usage: node backend/src/proxies/vtProxy.js
  */
 
 const http = require('http');
@@ -32,7 +26,7 @@ if (!VT_API_KEY) {
     try {
         const fs = require('fs');
         const path = require('path');
-        const envPath = path.join(__dirname, '../../.env');
+        const envPath = path.join(__dirname, '../../../.env');
         if (fs.existsSync(envPath)) {
             const envContent = fs.readFileSync(envPath, 'utf8');
             const match = envContent.match(/VIRUSTOTAL_API_KEY=(.+)/);
