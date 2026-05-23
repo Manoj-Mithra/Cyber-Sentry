@@ -81,7 +81,7 @@ class SSHBridge {
 			return result;
 		} catch (error) {
 			console.error('❌ Command execution failed:', error.message);
-			this.isConnected = false; // Mark as disconnected on error
+			this.isConnected = false; // Mark disconnected on error
 			
 			const errorEvent = {
 				type: 'error',
@@ -97,7 +97,7 @@ class SSHBridge {
 		}
 	}
 	
-	// Graceful disconnect
+	// Disconnect
 	async disconnect() {
 		if (this.isConnected && this.ssh) {
 			try {

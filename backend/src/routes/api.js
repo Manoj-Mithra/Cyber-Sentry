@@ -1,4 +1,4 @@
-// Optional route module if you want to mount additional APIs later
+// Additional API routes
 const router = require('express').Router();
 
 router.get('/health', (req, res) => {

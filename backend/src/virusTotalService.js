@@ -14,10 +14,11 @@
  * - Graceful error handling
  */
 
-// VT Proxy URL (runs on host machine, accessible from Docker via host.docker.internal)
+// VT Proxy URL
 const VT_PROXY_URL = process.env.VT_PROXY_URL || 'http://host.docker.internal:3002';
+const VT_API_BASE = 'https://www.virustotal.com/api/v3';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
-const RATE_LIMIT_MS = 15000; // 15 seconds between requests (4/min)
+const RATE_LIMIT_MS = 15000; // 15 seconds between requests
 
 // In-memory cache: key -> { data, timestamp }
 const cache = new Map();
@@ -132,7 +133,7 @@ async function getIpReputation(ip) {
     if (cached) return cached;
 
     try {
-        // Use VT Proxy instead of direct API
+        // Use VT Proxy
         console.log(`[VT] Calling proxy for IP: ${ip}`);
         const response = await fetch(`${VT_PROXY_URL}/ip?ip=${encodeURIComponent(ip)}`);
         const data = await response.json();
@@ -166,7 +167,7 @@ async function getUrlReputation(urlToCheck) {
     if (cached) return cached;
 
     try {
-        // Use VT Proxy instead of direct API
+        // Use VT Proxy
         console.log(`[VT] Calling proxy for URL: ${urlToCheck}`);
         const response = await fetch(`${VT_PROXY_URL}/url?url=${encodeURIComponent(urlToCheck)}`);
         const data = await response.json();
@@ -200,7 +201,7 @@ async function getDomainReputation(domain) {
     if (cached) return cached;
 
     try {
-        // Use VT Proxy instead of direct API
+        // Use VT Proxy
         console.log(`[VT] Calling proxy for domain: ${domain}`);
         const response = await fetch(`${VT_PROXY_URL}/domain?domain=${encodeURIComponent(domain)}`);
         const data = await response.json();
@@ -288,7 +289,7 @@ function extractUrlsAndDomains(command) {
         } catch (_) { }
     });
 
-    // Match standalone domains (for wget/curl without protocol)
+    // Match standalone domains
     const domainRegex = /(?:wget|curl|nc|ncat)\s+(?:-[^\s]+\s+)*([a-zA-Z0-9][-a-zA-Z0-9]*(?:\.[a-zA-Z0-9][-a-zA-Z0-9]*)+)/gi;
     let match;
     while ((match = domainRegex.exec(command)) !== null) {
