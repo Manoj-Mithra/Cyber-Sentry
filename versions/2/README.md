@@ -1,7 +1,5 @@
 # CyberSentry - Version 2
 
-**Cyber deception platform by Team Void led by manoj**
-
 My ANITS edition, using the same runtime code as version 1.
 
 ## Changes from version 1

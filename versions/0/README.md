@@ -1,7 +1,5 @@
 # CyberSentry - Base version
 
-**Cyber deception platform by Team Void led by manoj**
-
 My starting point for CyberSentry: the dashboard, Cowrie log monitoring, SSH terminal, and model adapter assets.
 
 ## Starting point

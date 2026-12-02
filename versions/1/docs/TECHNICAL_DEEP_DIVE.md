@@ -1,7 +1,6 @@
 # CyberSentry Version 1 - Technical Deep Dive
 
 > **A Comprehensive Technical Analysis of the Cyber Deception Platform**  
-> Cyber deception platform by Team Void led by manoj
 
 ---
 

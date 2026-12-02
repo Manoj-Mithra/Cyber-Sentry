@@ -1,7 +1,5 @@
 # CyberSentry - Version 2.5
 
-**Cyber deception platform by Team Void led by manoj**
-
 CyberSentry focused on the live dashboard, honeypots, host proxies, VirusTotal, and Ollama.
 
 ## Changes from version 2

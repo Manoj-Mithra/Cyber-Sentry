@@ -1,7 +1,5 @@
 # Cyber-Sentry
 
-**Cyber deception platform by Team Void led by manoj**
-
 CyberSentry brings together Cowrie SSH honeypots, a live monitoring dashboard, threat intelligence, and a local AI assistant.
 
 ## Versions
@@ -27,7 +25,6 @@ Cyber-Sentry/
 |   |-- 2.5/
 |   `-- 3/
 |-- docs/
-|-- scripts/
 `-- README.md
 ```
 

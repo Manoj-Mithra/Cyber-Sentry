@@ -1,7 +1,5 @@
 # CyberSentry - Version 1
 
-**Cyber deception platform by Team Void led by manoj**
-
 CyberSentry with threat intelligence, host proxies, local AI analysis, and the globe view.
 
 ## Changes from base version 0

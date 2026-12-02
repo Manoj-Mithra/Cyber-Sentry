@@ -1,7 +1,5 @@
 # CyberSentry Version 1 - Project Overview
 
-> **Cyber deception platform by Team Void led by manoj**
-
 ---
 
 ## Executive Summary

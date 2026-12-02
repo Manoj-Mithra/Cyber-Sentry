@@ -1,7 +1,5 @@
 # CyberSentry - Version 3
 
-**Cyber deception platform by Team Void led by manoj**
-
 My latest working version of CyberSentry, based on version 2.5.
 
 ## Changes from version 2.5

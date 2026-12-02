@@ -30,15 +30,10 @@ All versions now live in `versions/`:
 
 Each version uses `frontend/`, `backend/`, and `cowrie/`. Docker build contexts and proxy paths follow that layout. The base version model assets live in `models/`, and the version 1 technical documents live in `docs/`.
 
-## Verify preservation
-
-From the repository root:
+## Browse the history
 
 ```powershell
-powershell -NoProfile -File scripts/Verify-Preservation.ps1
 git log --all --graph --oneline
 ```
 
-The script checks all original commits, the preserved branch tips, merge parents, original import trees, and the current version layout against [history-manifest.json](history-manifest.json).
-
-Further code changes can be made in new commits without altering earlier commits. Update the current layout hashes in the manifest when changing a version; retain the original commit and import records.
+Further code changes can be made in new commits without altering earlier commits. The source commits and import records are listed in [history-manifest.json](history-manifest.json).
