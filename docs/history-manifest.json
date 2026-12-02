@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-02T14:48:54.958Z",
+  "destination": "https://github.com/Manoj-Mithra/Cyber-Sentry",
+  "originalDestinationHead": "78b2e90b79c430cb63b225dd936a7b6645faf24a",
+  "originalUniqueCommitCount": 15,
+  "sources": [
+    {
+      "repository": "Cyber-Sentry",
+      "visibility": "public",
+      "refs": [
+        {
+          "ref": "refs/heads/main",
+          "sha": "78b2e90b79c430cb63b225dd936a7b6645faf24a",
+          "type": "commit",
+          "preservedBranch": "preserved/Cyber-Sentry/main"
+        }
+      ]
+    },
+    {
+      "repository": "Cyber-Sentry-v2",
+      "visibility": "private",
+      "refs": [
+        {
+          "ref": "refs/heads/main",
+          "sha": "578564f40d572149d176c92064935a62316b508a",
+          "type": "commit",
+          "preservedBranch": "preserved/Cyber-Sentry-v2/main"
+        }
+      ]
+    },
+    {
+      "repository": "Cyber-Sentry-V2.5",
+      "visibility": "public",
+      "refs": [
+        {
+          "ref": "refs/heads/main",
+          "sha": "aefe33adf9fc0945d7db31def7ed95a1f9a7a4d5",
+          "type": "commit",
+          "preservedBranch": "preserved/Cyber-Sentry-V2.5/main"
+        },
+        {
+          "ref": "refs/heads/structure-change",
+          "sha": "1cac121f65c9325695557cd0eddab4d028f8f618",
+          "type": "commit",
+          "preservedBranch": "preserved/Cyber-Sentry-V2.5/structure-change"
+        },
+        {
+          "ref": "refs/pull/1/head",
+          "sha": "1cac121f65c9325695557cd0eddab4d028f8f618",
+          "type": "commit",
+          "preservedBranch": null
+        }
+      ]
+    },
+    {
+      "repository": "Cyber-Sentry-ANITS",
+      "visibility": "private",
+      "refs": [
+        {
+          "ref": "refs/heads/main",
+          "sha": "4882d750b4955cb1c3a38240e4559b52bc9663b1",
+          "type": "commit",
+          "preservedBranch": "preserved/Cyber-Sentry-ANITS/main"
+        }
+      ]
+    }
+  ],
+  "originalCommits": [
+    {
+      "sha": "78b2e90b79c430cb63b225dd936a7b6645faf24a",
+      "tree": "7cb34f2271e083d1886041e4e0a10c3d7471c378",
+      "parents": [
+        "3c0794f73dcafaa0fff177f4ac14944062ce026d"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-30T17:12:24Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-30T17:12:24Z"
+      },
+      "message": "HWV DONE",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "3c0794f73dcafaa0fff177f4ac14944062ce026d",
+      "tree": "6e5b10adbe4d87537f4d8bd77460efe142268d76",
+      "parents": [
+        "57fbcf01f1bafff6a27fa372d0ed8bfde0600b46"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T13:41:43Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T13:41:43Z"
+      },
+      "message": "all working except containment",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "57fbcf01f1bafff6a27fa372d0ed8bfde0600b46",
+      "tree": "1042d531471fb25aa6ffe90e4d0bdcb30dcb2d8b",
+      "parents": [
+        "35f5b9e262e36ede4c9b56ad6f9e20d145863b36"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T12:41:33Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T12:41:33Z"
+      },
+      "message": "working graph",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "35f5b9e262e36ede4c9b56ad6f9e20d145863b36",
+      "tree": "b1ee420bc6ad227919bed1a3e7077322113a894b",
+      "parents": [
+        "215cb8f5b9aaaa87717753b85dd773bf19caa3ab"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T12:04:42Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T12:04:42Z"
+      },
+      "message": "working graph2",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "215cb8f5b9aaaa87717753b85dd773bf19caa3ab",
+      "tree": "9b4198484544dea816a5d7bae05a156d2c2d0117",
+      "parents": [
+        "35549d7f5fd8e8ed2ad1392ea15124f8c33bc38a"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T12:00:24Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-26T12:00:24Z"
+      },
+      "message": "working graph",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "35549d7f5fd8e8ed2ad1392ea15124f8c33bc38a",
+      "tree": "0ea5949eae14dd78f85f9961be3845c874cca8bc",
+      "parents": [
+        "5bbe23db6a95a1b0b50754209d20f9232694b8e2"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-25T13:51:03Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-25T13:51:03Z"
+      },
+      "message": "3rd commit",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "5bbe23db6a95a1b0b50754209d20f9232694b8e2",
+      "tree": "f7cced00814084ddb0aec92466b22ef795d40684",
+      "parents": [
+        "2d99b24fa6d1697f22db89f147d05511e26d3457"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-25T12:40:20Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-25T12:40:20Z"
+      },
+      "message": "2nd commit",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "2d99b24fa6d1697f22db89f147d05511e26d3457",
+      "tree": "c8f87d8ba039ba27ad1f6bb8a67d67e629a6925b",
+      "parents": [],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-25T11:18:05Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-09-25T11:18:05Z"
+      },
+      "message": "initial commit",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "578564f40d572149d176c92064935a62316b508a",
+      "tree": "d01ddd999111527600235d4e2a18b701a17804ae",
+      "parents": [
+        "4882d750b4955cb1c3a38240e4559b52bc9663b1"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2026-01-07T09:41:54Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2026-01-07T09:41:54Z"
+      },
+      "message": "docs: Add comprehensive documentation and enhance README\n\n- Add PROJECT_OVERVIEW.md with executive summary, component hierarchy, data flow, tech stack, and viability assessment\n- Add TECHNICAL_DEEP_DIVE.md with detailed technical analysis, socket events, threat scoring algorithm\n- Enhance README.md with feature highlights, tech stack table, and documentation links",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "4882d750b4955cb1c3a38240e4559b52bc9663b1",
+      "tree": "73be129ab40b621385baf1828cc53910e8843dfe",
+      "parents": [
+        "93bbe889a6dac26ec9c9b6b32f0a4b5512a92adb"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2026-01-06T04:43:58Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2026-01-06T04:43:58Z"
+      },
+      "message": "CyberSentry V2 - Complete honeypot security tool with UI enhancements",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "93bbe889a6dac26ec9c9b6b32f0a4b5512a92adb",
+      "tree": "766d53cec4cc97e458ed7678712a7faab462cf04",
+      "parents": [
+        "fb09f40d480285ef74df57ea7703ff83e20f7788"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2026-01-03T10:52:16Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2026-01-03T10:52:16Z"
+      },
+      "message": "Initial commit for Cyber Sentry Gitam",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "fb09f40d480285ef74df57ea7703ff83e20f7788",
+      "tree": "74a85ee09b2b94f79f9cd542201ee485328af02c",
+      "parents": [
+        "506298df470c46044eafd76964b76d3e54c74aa7"
+      ],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-12-30T16:56:42Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-12-30T16:56:42Z"
+      },
+      "message": "CyberSentry V2 - Updated ports, README, and honeypot configs",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "506298df470c46044eafd76964b76d3e54c74aa7",
+      "tree": "9dc468f999d67690323d1ce6eb0718b6a4332bec",
+      "parents": [],
+      "author": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-12-25T11:03:44Z"
+      },
+      "committer": {
+        "name": "manoj0007-oss",
+        "email": "mightymanoj0007@gmail.com",
+        "date": "2025-12-25T11:03:44Z"
+      },
+      "message": "Initial commit: CyberSentry V2 - Cyber Deception Platform",
+      "originallyVerifiedByGitHub": false
+    },
+    {
+      "sha": "aefe33adf9fc0945d7db31def7ed95a1f9a7a4d5",
+      "tree": "20e19ad13ccc5eca7ad747f0b900a61e91d1ef87",
+      "parents": [
+        "93bbe889a6dac26ec9c9b6b32f0a4b5512a92adb",
+        "1cac121f65c9325695557cd0eddab4d028f8f618"
+      ],
+      "author": {
+        "name": "Gorinta Yaswanth",
+        "email": "gorintayaswanth77@gmail.com",
+        "date": "2026-05-23T15:54:45Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-05-23T15:54:45Z"
+      },
+      "message": "Merge pull request #1 from Manoj-Mithra/structure-change\n\nfinal structure",
+      "originallyVerifiedByGitHub": true
+    },
+    {
+      "sha": "1cac121f65c9325695557cd0eddab4d028f8f618",
+      "tree": "20e19ad13ccc5eca7ad747f0b900a61e91d1ef87",
+      "parents": [
+        "93bbe889a6dac26ec9c9b6b32f0a4b5512a92adb"
+      ],
+      "author": {
+        "name": "gorintayaswanth77",
+        "email": "gorintayaswanth77@gmail.com",
+        "date": "2026-05-23T15:45:53Z"
+      },
+      "committer": {
+        "name": "gorintayaswanth77",
+        "email": "gorintayaswanth77@gmail.com",
+        "date": "2026-05-23T15:45:53Z"
+      },
+      "message": "final structure",
+      "originallyVerifiedByGitHub": false
+    }
+  ],
+  "snapshots": [
+    {
+      "source": "Cyber-Sentry",
+      "ref": "main",
+      "commit": "78b2e90b79c430cb63b225dd936a7b6645faf24a",
+      "sourcePath": "CYBERSENTRY.V2",
+      "path": "versions/01-original",
+      "tree": "8c880892cfb0eba6255bb9ee16b5399b34fc33e2",
+      "fileCount": 121
+    },
+    {
+      "source": "Cyber-Sentry-ANITS",
+      "ref": "main",
+      "commit": "4882d750b4955cb1c3a38240e4559b52bc9663b1",
+      "sourcePath": "",
+      "path": "variants/anits",
+      "tree": "73be129ab40b621385baf1828cc53910e8843dfe",
+      "fileCount": 126
+    },
+    {
+      "source": "Cyber-Sentry-v2",
+      "ref": "main",
+      "commit": "578564f40d572149d176c92064935a62316b508a",
+      "sourcePath": "",
+      "path": "versions/02-v2",
+      "tree": "d01ddd999111527600235d4e2a18b701a17804ae",
+      "fileCount": 128
+    },
+    {
+      "source": "Cyber-Sentry-V2.5",
+      "ref": "main",
+      "commit": "aefe33adf9fc0945d7db31def7ed95a1f9a7a4d5",
+      "sourcePath": "",
+      "path": "versions/03-v2.5",
+      "tree": "20e19ad13ccc5eca7ad747f0b900a61e91d1ef87",
+      "fileCount": 115
+    }
+  ],
+  "consolidationMerges": [
+    {
+      "sha": "7b488a32ccec886d9d0554c6dc952cfebb6a3d82",
+      "parents": [
+        "0e919d0cc61ed3ad8c33ca530328e613788a904b",
+        "aefe33adf9fc0945d7db31def7ed95a1f9a7a4d5"
+      ]
+    },
+    {
+      "sha": "0e919d0cc61ed3ad8c33ca530328e613788a904b",
+      "parents": [
+        "d2d3e19b2ea1e4ab2158e732b84e7f595d1ddc4b",
+        "578564f40d572149d176c92064935a62316b508a"
+      ]
+    },
+    {
+      "sha": "d2d3e19b2ea1e4ab2158e732b84e7f595d1ddc4b",
+      "parents": [
+        "3ef7599c61431f924c4f30f150db6f2a23c313d6",
+        "4882d750b4955cb1c3a38240e4559b52bc9663b1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Local dependencies and build output for every version
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/coverage/
+*.log
+
+# New local credentials; pre-existing tracked historical files remain tracked.
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
