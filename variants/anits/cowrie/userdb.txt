@@ -1,0 +1,2 @@
+admin:x:password123
+root:x:password123
