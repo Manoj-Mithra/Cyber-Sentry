@@ -1,6 +1,6 @@
 # Version history
 
-Cyber-Sentry brings the original, V2, ANITS, and V2.5 repositories together while retaining all 15 original commits.
+I keep the project under versions 0, 1, 2, 2.5, and 3 while retaining all 15 earlier repository commits.
 
 ## Original branches
 
@@ -22,12 +22,13 @@ The initial imports are recorded at `7501fab226e31a4756b35a1a3a55a8033d796a77`. 
 
 All versions now live in `versions/`:
 
-- `01-original/`
-- `02-v2/`
-- `02-v2-anits/`
-- `03-v2.5/`
+- `0/` - base version
+- `1/` - V2 repository
+- `2/` - ANITS
+- `2.5/` - V2.5 repository
+- `3/` - latest working version, based on 2.5
 
-Each version uses `frontend/`, `backend/`, and `cowrie/`. Docker build contexts and proxy paths follow that layout. The original model assets live in `models/`, and the V2 technical documents live in `docs/`.
+Each version uses `frontend/`, `backend/`, and `cowrie/`. Docker build contexts and proxy paths follow that layout. The base version model assets live in `models/`, and the version 1 technical documents live in `docs/`.
 
 ## Verify preservation
 

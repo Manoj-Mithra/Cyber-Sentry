@@ -6,10 +6,10 @@ Each version runs independently with the same directory layout:
 | --- | --- |
 | `frontend/` | React dashboard, Vite configuration, frontend dependencies, Dockerfile, and Nginx configuration. |
 | `backend/` | Express API, Socket.IO server, Cowrie log monitor, SSH bridge, and backend dependencies. |
-| `backend/src/proxies/` | Host TCP and VirusTotal helpers in V2, ANITS, and V2.5. |
+| `backend/src/proxies/` | Host TCP and VirusTotal helpers in Versions 1, 2, 2.5, and 3. |
 | `cowrie/` | Honeypot configuration, user database, and mounted log directories. |
-| `models/` | Model adapter and tokenizer assets in the original version. |
-| `docs/` | Additional technical documentation in V2. |
+| `models/` | Model adapter and tokenizer assets in base version 0. |
+| `docs/` | Additional technical documentation in version 1. |
 
 ## Event flow
 
@@ -23,7 +23,7 @@ The backend stores decoy configuration in `backend/database.json`. Dashboard sta
 
 ## Host helpers
 
-V2, ANITS, and V2.5 use the same helper paths:
+Versions 1, 2, 2.5, and 3 use the same helper paths:
 
 ```powershell
 node backend/src/proxies/tcpProxy.js
@@ -59,8 +59,8 @@ For a host-run backend, set `VT_PROXY_URL=http://localhost:3002` and `OLLAMA_URL
 
 ## Version differences
 
-- **Original:** Cowrie uses host ports 26022-26024. The chat endpoint returns fallback replies, and model adapter assets are included separately.
-- **V2 and ANITS:** Cowrie uses 12222-12224 behind the host TCP helper. The globe view uses fixed example regions and simulated activity.
-- **V2.5:** Uses the same monitoring, helper, and AI service flow, without the V2 globe view.
+- **Version 0:** Cowrie uses host ports 26022-26024. The chat endpoint returns fallback replies, and model adapter assets are included separately.
+- **Versions 1 and 2:** Cowrie uses 12222-12224 behind the host TCP helper. The globe view uses fixed example regions and simulated activity.
+- **Versions 2.5 and 3:** Uses the same monitoring, helper, and AI service flow, without the V2 globe view.
 
 Windows Firewall blocking requires the backend to run on Windows with `ENABLE_ACTIVE_BLOCK=true`. A Linux backend container emits dashboard containment events but cannot apply Windows host firewall rules.

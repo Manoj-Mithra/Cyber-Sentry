@@ -18,7 +18,7 @@ function Invoke-PreservationGit {
 }
 
 $target = (Invoke-PreservationGit @('rev-parse', '--verify', "$Ref^{commit}")).Trim()
-Invoke-PreservationGit @('fsck', '--full') | Out-Host
+Invoke-PreservationGit @('fsck', '--full', '--no-dangling') | Out-Host
 
 $reachable = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($sha in (Invoke-PreservationGit @('rev-list', $target))) {
@@ -71,6 +71,10 @@ foreach ($snapshot in $manifest.snapshots) {
     if ($files.Count -ne $snapshot.fileCount) {
         throw "Original import file count mismatch: $($snapshot.source)"
     }
+}
+
+$layouts = @($manifest.snapshots) + @($manifest.workingVersions)
+foreach ($snapshot in $layouts) {
     $layoutTree = (Invoke-PreservationGit @('rev-parse', "${target}:$($snapshot.path)")).Trim()
     if ($layoutTree -ne $snapshot.layoutTree) {
         throw "Version layout changed: $($snapshot.path)"
@@ -94,7 +98,7 @@ foreach ($merge in $manifest.consolidationMerges) {
 Write-Output "PASS: $($manifest.originalUniqueCommitCount) original commits are reachable from $Ref."
 Write-Output "PASS: $preservedRefCount preserved branch tips match their original IDs."
 Write-Output "PASS: $(@($manifest.snapshots).Count) original import trees are preserved."
-Write-Output "PASS: $(@($manifest.snapshots).Count) organized version directories match the manifest."
+Write-Output "PASS: $($layouts.Count) organized version directories match the manifest."
 Write-Output "PASS: $(@($manifest.consolidationMerges).Count) consolidation merge commits retain both parents."
 Write-Output "PASS: Git object integrity and connectivity are valid."
 Write-Output "Verified commit: $target"

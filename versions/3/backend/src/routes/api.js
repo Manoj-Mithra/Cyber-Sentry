@@ -1,0 +1,8 @@
+// Additional API routes
+const router = require('express').Router();
+
+router.get('/health', (req, res) => {
+  res.json({ ok: true });
+});
+
+module.exports = router;
