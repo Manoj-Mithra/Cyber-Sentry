@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "capturedAt": "2026-12-02T14:48:54.958Z",
   "destination": "https://github.com/Manoj-Mithra/Cyber-Sentry",
   "originalDestinationHead": "78b2e90b79c430cb63b225dd936a7b6645faf24a",
@@ -7,7 +7,6 @@
   "sources": [
     {
       "repository": "Cyber-Sentry",
-      "visibility": "public",
       "refs": [
         {
           "ref": "refs/heads/main",
@@ -19,7 +18,6 @@
     },
     {
       "repository": "Cyber-Sentry-v2",
-      "visibility": "private",
       "refs": [
         {
           "ref": "refs/heads/main",
@@ -31,7 +29,6 @@
     },
     {
       "repository": "Cyber-Sentry-V2.5",
-      "visibility": "public",
       "refs": [
         {
           "ref": "refs/heads/main",
@@ -55,7 +52,6 @@
     },
     {
       "repository": "Cyber-Sentry-ANITS",
-      "visibility": "private",
       "refs": [
         {
           "ref": "refs/heads/main",
@@ -358,16 +354,24 @@
       "sourcePath": "CYBERSENTRY.V2",
       "path": "versions/01-original",
       "tree": "8c880892cfb0eba6255bb9ee16b5399b34fc33e2",
-      "fileCount": 121
+      "fileCount": 121,
+      "importCommit": "7501fab226e31a4756b35a1a3a55a8033d796a77",
+      "importPath": "versions/01-original",
+      "layoutTree": "2c5b02a5f3b139d68b92464787ddbc90c3071ea3",
+      "layoutFileCount": 122
     },
     {
       "source": "Cyber-Sentry-ANITS",
       "ref": "main",
       "commit": "4882d750b4955cb1c3a38240e4559b52bc9663b1",
       "sourcePath": "",
-      "path": "variants/anits",
+      "path": "versions/02-v2-anits",
       "tree": "73be129ab40b621385baf1828cc53910e8843dfe",
-      "fileCount": 126
+      "fileCount": 126,
+      "importCommit": "7501fab226e31a4756b35a1a3a55a8033d796a77",
+      "importPath": "variants/anits",
+      "layoutTree": "fa377873dc72e7087e5bba6604e58bf1b1b87ade",
+      "layoutFileCount": 125
     },
     {
       "source": "Cyber-Sentry-v2",
@@ -376,7 +380,11 @@
       "sourcePath": "",
       "path": "versions/02-v2",
       "tree": "d01ddd999111527600235d4e2a18b701a17804ae",
-      "fileCount": 128
+      "fileCount": 128,
+      "importCommit": "7501fab226e31a4756b35a1a3a55a8033d796a77",
+      "importPath": "versions/02-v2",
+      "layoutTree": "2603f013311eb58199422831d0e8962f6d21ab6c",
+      "layoutFileCount": 127
     },
     {
       "source": "Cyber-Sentry-V2.5",
@@ -385,7 +393,11 @@
       "sourcePath": "",
       "path": "versions/03-v2.5",
       "tree": "20e19ad13ccc5eca7ad747f0b900a61e91d1ef87",
-      "fileCount": 115
+      "fileCount": 115,
+      "importCommit": "7501fab226e31a4756b35a1a3a55a8033d796a77",
+      "importPath": "versions/03-v2.5",
+      "layoutTree": "500fc64363c1624b7b987356ac9834a69ca6234e",
+      "layoutFileCount": 114
     }
   ],
   "consolidationMerges": [

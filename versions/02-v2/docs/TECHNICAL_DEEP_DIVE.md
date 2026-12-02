@@ -21,7 +21,7 @@
 
 ### System Requirements
 - **Docker Desktop** with Docker Compose v2+
-- **Node.js 18+** (for local development)
+- **Node.js 22.x** (for local development)
 - **Windows 10/11** (for TCP proxy and firewall containment features)
 - **VirusTotal API Key** (optional, for threat intel enrichment)
 - **Ollama** (optional, for LLM-powered analysis)
@@ -30,126 +30,29 @@
 
 ## Component Hierarchy
 
-```
-CYBERSENTRY.V2/
-│
-├── Frontend Layer ──────────────────────────────────────────────────────────
-│   ├── React 18.3 + TypeScript + Vite 5.4
-│   │   ├── src/components/
-│   │   │   ├── NetworkGraph.tsx       # SVG-based force graph (571 lines)
-│   │   │   │   ├── Node rendering with status-based coloring
-│   │   │   │   ├── Animated attack lines with particle effects
-│   │   │   │   ├── Pan/zoom controls with mouse drag
-│   │   │   │   └── Real-time command handler (graph:command events)
-│   │   │   │
-│   │   │   ├── GlobeVisualization.tsx # Three.js 3D globe (react-globe.gl)
-│   │   │   │   ├── Geographic attack origin mapping
-│   │   │   │   ├── Arc animations for attack paths
-│   │   │   │   └── Click-to-focus region details
-│   │   │   │
-│   │   │   ├── ThreatIntelPanel.tsx   # VirusTotal data display (14KB)
-│   │   │   │   ├── IP reputation (malicious/suspicious/harmless counts)
-│   │   │   │   ├── URL/domain analysis results
-│   │   │   │   ├── ASN, country, tags from VT
-│   │   │   │   └── MITRE ATT&CK tactic/technique mapping
-│   │   │   │
-│   │   │   ├── Terminal.tsx           # Live attack command viewer
-│   │   │   │   ├── Terminal:live event rendering
-│   │   │   │   ├── Input/output differentiation
-│   │   │   │   └── Auto-scroll with line buffering
-│   │   │   │
-│   │   │   ├── AIChatbot.tsx          # LLM-powered security assistant
-│   │   │   │   ├── REST API calls to /api/chat
-│   │   │   │   ├── AI analysis event (ai:analysis) display
-│   │   │   │   └── Offline fallback messages
-│   │   │   │
-│   │   │   └── SecurityAlertFeed.tsx  # Real-time alert notifications
-│   │   │       ├── Level-based styling (info/warning/critical/success)
-│   │   │       └── Timestamp formatting and auto-expiry
-│   │   │
-│   │   ├── src/store/networkStore.ts  # Zustand global state (251 lines)
-│   │   │   ├── NetworkNode[] - Nodes with status tracking
-│   │   │   ├── NetworkLink[] - Attack/connection lines
-│   │   │   ├── AlertItem[] - Feed of security alerts
-│   │   │   ├── ThreatIntelData - VT reputation, MITRE mapping
-│   │   │   └── Simulation state management
-│   │   │
-│   │   └── src/lib/socket.ts          # Socket.IO client manager (190 lines)
-│   │       ├── WebSocket connection with auto-reconnect
-│   │       ├── Event handlers for 15+ event types
-│   │       ├── Fallback simulation for demo mode
-│   │       └── REST API wrapper for /api/* endpoints
-│   │
-│   └── Build: Vite → Nginx static serving (port 8080)
-│
-├── Backend Layer ───────────────────────────────────────────────────────────
-│   ├── Node.js + Express 5 + Socket.IO 4.8
-│   │   ├── src/index.js               # Main server (527 lines)
-│   │   │   ├── Express REST API setup
-│   │   │   ├── Socket.IO WebSocket server
-│   │   │   ├── Real IP mapping storage (Map)
-│   │   │   ├── Ollama LLM integration for /api/chat
-│   │   │   ├── SSHBridge for live command execution
-│   │   │   └── Database persistence (lowdb JSON)
-│   │   │
-│   │   ├── src/honeypotMonitor.js     # Core event processor (348 lines)
-│   │   │   ├── Chokidar file watcher for cowrie.json logs
-│   │   │   ├── Event classification by eventid:
-│   │   │   │   ├── cowrie.session.connect → attack:start
-│   │   │   │   ├── cowrie.login.failed → alert:new (brute-force)
-│   │   │   │   ├── cowrie.login.success → containment trigger
-│   │   │   │   ├── cowrie.command.input → command analysis
-│   │   │   │   └── cowrie.session.closed → cleanup
-│   │   │   ├── Heuristic threat scoring (0-100)
-│   │   │   │   ├── +20 on session connect
-│   │   │   │   ├── +10-25 on login failures (rapid failures = +15 extra)
-│   │   │   │   ├── +95 on successful login
-│   │   │   │   ├── +10 on suspicious commands
-│   │   │   │   └── Decay: -10 per 10 minutes idle
-│   │   │   ├── VirusTotal enrichment calls
-│   │   │   └── Windows firewall containment (netsh)
-│   │   │
-│   │   ├── src/virusTotalService.js   # VT API wrapper (347 lines)
-│   │   │   ├── getIpReputation(ip) - IP analysis stats
-│   │   │   ├── getUrlReputation(url) - URL/domain analysis
-│   │   │   ├── getDomainReputation(domain) - Domain lookup
-│   │   │   ├── getFileReputation(hash) - Hash lookup (no uploads)
-│   │   │   ├── extractUrlsAndDomains(command) - Parser for wget/curl
-│   │   │   ├── 24-hour in-memory caching
-│   │   │   └── Rate limiting (15s between requests)
-│   │   │
-│   │   ├── src/vtProxy.js             # VT proxy server (port 3002)
-│   │   │   └── Runs on host to bypass Docker DNS issues
-│   │   │
-│   │   ├── src/tcpProxy.js            # Real IP capture proxy (149 lines)
-│   │   │   ├── Listens on 2222/2223/2224
-│   │   │   ├── Captures real source IP before forwarding
-│   │   │   ├── POSTs to /api/real-ip for tracking
-│   │   │   └── Pipes traffic to Docker (12222/12223/12224)
-│   │   │
-│   │   └── src/sshBridge.js           # SSH session manager
-│   │       └── Live command execution via node-ssh
-│   │
-│   └── Build: Docker container (port 3001)
-│
-├── Honeypot Layer ──────────────────────────────────────────────────────────
-│   ├── Cowrie (cowrie/cowrie Docker image)
-│   │   ├── 3 instances: cowrie1, cowrie2, cowrie3
-│   │   ├── Internal ports: 12222, 12223, 12224
-│   │   ├── Credentials: admin/password123, root/password123
-│   │   ├── Logs: cowrie/log{1,2,3}/cowrie.json (NDJSON format)
-│   │   └── Fake filesystem and command emulation
-│   │
-│   └── Configuration:
-│       ├── cowrie{1,2,3}.cfg          # Per-honeypot settings
-│       └── userdb.txt                 # Credential database
-│
-└── Orchestration ───────────────────────────────────────────────────────────
-    └── docker-compose.yml
-        ├── 5 services: cowrie1-3, backend, frontend
-        ├── Volume mounts for logs and database
-        ├── Environment variable injection
-        └── Network configuration with host gateway
+```text
+02-v2/
+|-- frontend/
+|   |-- src/components/
+|   |-- src/pages/
+|   |-- src/store/
+|   |-- src/lib/
+|   |-- package.json
+|   |-- Dockerfile
+|   `-- nginx.conf
+|-- backend/
+|   |-- src/index.js
+|   |-- src/honeypotMonitor.js
+|   |-- src/sshBridge.js
+|   |-- src/virusTotalService.js
+|   |-- src/proxies/tcpProxy.js
+|   |-- src/proxies/vtProxy.js
+|   |-- package.json
+|   `-- Dockerfile
+|-- cowrie/
+|-- docs/
+|-- docker-compose.yml
+`-- README.md
 ```
 
 ---

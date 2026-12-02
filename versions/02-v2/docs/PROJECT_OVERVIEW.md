@@ -20,50 +20,29 @@
 
 ## Component Hierarchy
 
-```
-CYBERSENTRY.V2/
-├── Frontend (React + TypeScript + Vite)
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── ui/                    # Radix UI primitives (49 components)
-│   │   │   ├── NetworkGraph.tsx       # Force-directed network visualization
-│   │   │   ├── GlobeVisualization.tsx # 3D globe attack map
-│   │   │   ├── ThreatIntelPanel.tsx   # VirusTotal threat data display
-│   │   │   ├── SecurityAlertFeed.tsx  # Real-time attack alerts
-│   │   │   ├── Terminal.tsx           # Interactive terminal emulator
-│   │   │   ├── AIChatbot.tsx          # LLM-powered security assistant
-│   │   │   └── Layout.tsx             # Main application layout
-│   │   ├── pages/
-│   │   │   ├── Index.tsx              # Main dashboard
-│   │   │   ├── Simulation.tsx         # Attack simulation controls
-│   │   │   ├── Setup.tsx              # Configuration page
-│   │   │   └── Report.tsx             # Analytics/reporting
-│   │   ├── store/
-│   │   │   └── networkStore.ts        # Zustand state management
-│   │   ├── lib/
-│   │   │   ├── socket.ts              # Socket.IO client manager
-│   │   │   ├── globeData.ts           # Geographic data for globe
-│   │   │   └── utils.ts               # Utility functions
-│   │   └── hooks/                     # Custom React hooks
-│   └── index.html
-│
-├── Backend (Node.js + Express + Socket.IO)
-│   ├── src/
-│   │   ├── index.js                   # Main server, REST API, WebSocket
-│   │   ├── honeypotMonitor.js         # Cowrie log watcher & parser
-│   │   ├── virusTotalService.js       # VT API integration
-│   │   ├── vtProxy.js                 # VT proxy for rate limiting
-│   │   ├── tcpProxy.js                # TCP proxy for IP resolution
-│   │   ├── sshBridge.js               # SSH session management
-│   │   └── routes/                    # Additional API routes
-│   └── Dockerfile
-│
-├── Cowrie Honeypots (Docker containers)
-│   ├── cowrie1.cfg, cowrie2.cfg, cowrie3.cfg  # Per-honeypot configs
-│   ├── userdb.txt                     # Credentials database
-│   └── log1/, log2/, log3/            # JSON log directories
-│
-└── docker-compose.yml                 # Orchestration configuration
+```text
+02-v2/
+|-- frontend/
+|   |-- src/components/
+|   |-- src/pages/
+|   |-- src/store/
+|   |-- src/lib/
+|   |-- package.json
+|   |-- Dockerfile
+|   `-- nginx.conf
+|-- backend/
+|   |-- src/index.js
+|   |-- src/honeypotMonitor.js
+|   |-- src/sshBridge.js
+|   |-- src/virusTotalService.js
+|   |-- src/proxies/tcpProxy.js
+|   |-- src/proxies/vtProxy.js
+|   |-- package.json
+|   `-- Dockerfile
+|-- cowrie/
+|-- docs/
+|-- docker-compose.yml
+`-- README.md
 ```
 
 ---

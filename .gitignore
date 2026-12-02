@@ -5,7 +5,7 @@
 **/coverage/
 *.log
 
-# New local credentials; pre-existing tracked historical files remain tracked.
+# Local environment files
 .env
 .env.*
 !.env.example

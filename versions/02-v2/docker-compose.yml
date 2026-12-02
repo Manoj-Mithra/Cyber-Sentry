@@ -73,8 +73,8 @@ services:
 
   frontend:
     build:
-      context: .
-      dockerfile: ./CYBERSENTRY.V2/frontend.Dockerfile
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: cybersentry-frontend
     ports:
       - "127.0.0.1:8080:80"

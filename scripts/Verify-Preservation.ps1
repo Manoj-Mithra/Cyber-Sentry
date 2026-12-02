@@ -60,13 +60,24 @@ foreach ($source in $manifest.sources) {
 }
 
 foreach ($snapshot in $manifest.snapshots) {
-    $tree = (Invoke-PreservationGit @('rev-parse', "${target}:$($snapshot.path)")).Trim()
-    if ($tree -ne $snapshot.tree) {
-        throw "Snapshot changed: $($snapshot.path)"
+    if (-not $reachable.Contains($snapshot.importCommit)) {
+        throw "Original import commit is not reachable: $($snapshot.importCommit)"
     }
-    $files = @(Invoke-PreservationGit @('ls-tree', '-r', '--name-only', $tree))
+    $importTree = (Invoke-PreservationGit @('rev-parse', "$($snapshot.importCommit):$($snapshot.importPath)")).Trim()
+    if ($importTree -ne $snapshot.tree) {
+        throw "Original import tree changed: $($snapshot.source)"
+    }
+    $files = @(Invoke-PreservationGit @('ls-tree', '-r', '--name-only', $importTree))
     if ($files.Count -ne $snapshot.fileCount) {
-        throw "Snapshot file count mismatch: $($snapshot.path)"
+        throw "Original import file count mismatch: $($snapshot.source)"
+    }
+    $layoutTree = (Invoke-PreservationGit @('rev-parse', "${target}:$($snapshot.path)")).Trim()
+    if ($layoutTree -ne $snapshot.layoutTree) {
+        throw "Version layout changed: $($snapshot.path)"
+    }
+    $layoutFiles = @(Invoke-PreservationGit @('ls-tree', '-r', '--name-only', $layoutTree))
+    if ($layoutFiles.Count -ne $snapshot.layoutFileCount) {
+        throw "Version layout file count mismatch: $($snapshot.path)"
     }
 }
 
@@ -82,7 +93,8 @@ foreach ($merge in $manifest.consolidationMerges) {
 
 Write-Output "PASS: $($manifest.originalUniqueCommitCount) original commits are reachable from $Ref."
 Write-Output "PASS: $preservedRefCount preserved branch tips match their original IDs."
-Write-Output "PASS: $(@($manifest.snapshots).Count) snapshot directories match exact source trees."
+Write-Output "PASS: $(@($manifest.snapshots).Count) original import trees are preserved."
+Write-Output "PASS: $(@($manifest.snapshots).Count) organized version directories match the manifest."
 Write-Output "PASS: $(@($manifest.consolidationMerges).Count) consolidation merge commits retain both parents."
 Write-Output "PASS: Git object integrity and connectivity are valid."
 Write-Output "Verified commit: $target"
